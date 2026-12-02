@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bianka &amp; Bence – Esküvői meghívó</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 12px 40px;display:flex;align-items:center;justify-content:center;background:#f5f1e9;color:#263b2b;font-family:"Times New Roman",Times,serif}
+main{width:min(100%,900px);text-align:center}
+.scene{position:relative;width:100%;aspect-ratio:3/2;perspective:1600px;isolation:isolate;overflow:visible}
+.base{position:absolute;inset:0;width:100%;height:100%;display:block;box-shadow:0 16px 42px rgba(31,45,32,.16);z-index:1}
+.preview{position:absolute;z-index:3;left:0;bottom:12%;width:100%;height:0;overflow:hidden;transform:none;opacity:0;transition:height 1.25s cubic-bezier(.18,.72,.2,1) .18s, bottom 1.25s cubic-bezier(.18,.72,.2,1) .18s,opacity .45s ease .18s;box-shadow:0 8px 25px rgba(10,25,18,.25);background:#fffdf7}
+.preview img{display:block;width:100%;height:auto}
+.flap{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:50% 14.25%;transform:rotateX(0deg);transition:transform 1.25s cubic-bezier(.2,.72,.2,1);backface-visibility:hidden;z-index:5;pointer-events:none}
+.seal-button{position:absolute;z-index:7;left:50%;top:55.5%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seal-button:focus-visible{outline:3px solid #b69a62;outline-offset:5px}
+.scene.opened .flap{transform:rotateX(-178deg)}
+.scene.opened .preview{height:42%;bottom:12%;width:100%;opacity:1}
+.scene.opened .seal-button{display:none}
+.instruction{margin:22px 0 0;text-align:center;font-size:clamp(16px,2.8vw,23px);letter-spacing:2px;color:#304333}
+.scene.opened + .instruction{display:none}
+.view-link{display:none;margin:22px auto 0;padding:14px 28px;color:#fffdf7;background:#294331;border:1px solid #294331;text-decoration:none;letter-spacing:1.5px;font-size:clamp(16px,2.5vw,20px);text-align:center}
+.scene.opened ~ .view-link{display:inline-block}
+.view-link:hover{background:#3b5942}
+@media(max-width:600px){body{padding:22px 10px 34px}.seal-button{width:24%}.scene.opened .preview{height:42%;width:100%;bottom:12%}.instruction{letter-spacing:1.3px}}
+@media(prefers-reduced-motion:reduce){.flap,.preview{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="scene" id="scene">
+    <img class="base" src="boritek-alap.png" alt="Sötétzöld nyitott esküvői boríték">
+    <div class="preview" aria-hidden="true"><img src="meghivo.PNG" alt="Bianka és Bence esküvői meghívója"></div>
+    <img class="flap" src="boritek-fedel.png" alt="">
+    <button class="seal-button" type="button" aria-label="Boríték megnyitása" onclick="openEnvelope()"></button>
+  </div>
+  <p class="instruction">KATTINTS A PECSÉTRE A MEGNYITÁSHOZ</p>
+  <a class="view-link" href="meghivo2.PNG" target="_blank" rel="noopener">MEGHÍVÓ MEGTEKINTÉSE</a>
+</main>
+<script>
+function openEnvelope(){
+  const scene=document.getElementById('scene');
+  if(scene.classList.contains('opened')) return;
+  scene.classList.add('opened');
+}
+</script>
+</body>
+</html>
