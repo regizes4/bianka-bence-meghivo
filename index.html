@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe5">
+  <title>Bianka &amp; Bence – Meghívó</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: #f4efe5;
+      color: #173d2b;
+      font-family: "Times New Roman", Times, serif;
+    }
+    main { width: min(100%, 1120px); text-align: center; }
+    .scene { position: relative; width: 100%; cursor: pointer; border: 0; padding: 0; background: transparent; display: block; }
+    .scene img { display: block; width: 100%; height: auto; }
+    .scene:focus-visible { outline: 3px solid #b9a477; outline-offset: 5px; }
+    #openImage { display: none; }
+    .hint { margin: 17px 0 0; font-size: clamp(16px, 2.2vw, 20px); letter-spacing: .08em; }
+    .invitation-link { position: absolute; left: 50%; bottom: 7.4%; transform: translateX(-50%); width: 41%; height: 11.5%; border-radius: 999px; display: none; }
+    .is-open #closedImage { display: none; }
+    .is-open #openImage { display: block; }
+    .is-open .hint { display: none; }
+    .is-open .invitation-link { display: block; }
+    @media (max-width: 600px) { body { padding: 10px; } .hint { margin-top: 12px; } .invitation-link { width: 41%; height: 11.5%; bottom: 7.4%; } }
+    @media (prefers-reduced-motion: no-preference) { #closedImage, #openImage { animation: appear .7s ease both; } @keyframes appear { from { opacity: .25; transform: scale(.985); } to { opacity: 1; transform: scale(1); } } }
+  </style>
+</head>
+<body>
+  <main id="page">
+    <div class="scene" id="envelope" role="button" tabindex="0" aria-label="Boríték kinyitása">
+      <img id="closedImage" src="boritek-zart.jpg" alt="Sötétzöld, B&amp;B viaszpecséttel lezárt boríték">
+      <img id="openImage" src="boritek-nyitott.webp" alt="A kinyitott sötétzöld borítékban Bianka és Bence esküvői meghívója">
+      <a class="invitation-link" id="pdfLink" href="meghivo.pdf" aria-label="Meghívó megtekintése"></a>
+    </div>
+    <p class="hint" id="hint">A meghívó megnyitásához koppints a borítékra</p>
+  </main>
+  <script>
+    const page = document.getElementById('page');
+    const envelope = document.getElementById('envelope');
+    const pdfLink = document.getElementById('pdfLink');
+    let opened = false;
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+      page.classList.add('is-open');
+      envelope.setAttribute('aria-label', 'A meghívó megtekintéséhez koppints a gombra');
+    }
+    envelope.addEventListener('click', (event) => {
+      if (event.target === pdfLink || opened) return;
+      openEnvelope();
+    });
+    envelope.addEventListener('keydown', (event) => {
+      if (!opened && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openEnvelope();
+      }
+    });
+    pdfLink.addEventListener('click', (event) => event.stopPropagation());
+  </script>
+</body>
+</html>
